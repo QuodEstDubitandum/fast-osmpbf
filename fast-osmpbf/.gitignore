@@ -1,4 +1,4 @@
 flamegraph*.svg
 perf.data
 .env
-
+**/*.osm.pbf
