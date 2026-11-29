@@ -18,9 +18,27 @@ quick-protobuf = "0.8.0"
 flate2 = { version = "1.1.5", features = ["zlib-rs"], default-features = false }
 crossbeam-channel = "0.5"
 xz2 = "0.1.7"
+memmap2 = { version = "0.9", optional = true }
+rustix = { version = "1", features = ["fs"], optional = true }
 
 [build-dependencies]
 pb-rs = "0.10.0"
 
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+dotenvy = "0.15"
+
+[[bench]]
+name = "parse"
+harness = false
+
+# Release-like profile with debug info for flamegraph profiling.
+[profile.profiling]
+inherits = "release"
+debug = true
+strip = false
+
 [features]
 node_bindings = []
+mmap = ["dep:memmap2", "io-hints"]
+io-hints = ["dep:rustix"]
